@@ -1,0 +1,31 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:WordSteps.ViewModels"
+             xmlns:models="clr-namespace:WordSteps.Models"
+             x:Class="WordSteps.Views.QuizPage"
+             x:DataType="vm:QuizViewModel"
+             BackgroundColor="#F3F7F5">
+    <ScrollView>
+        <VerticalStackLayout Padding="36" Spacing="18" MaximumWidthRequest="760" HorizontalOptions="Fill">
+            <Label Text="WORDSTEPS    /    02" Style="{StaticResource SmallTitle}"/>
+            <Label Text="Translation quiz" Style="{StaticResource Heading}"/>
+            <Border BackgroundColor="#123F37" Padding="32">
+                <VerticalStackLayout Spacing="16">
+                    <Label Text="{Binding Progress}" TextColor="#BAE9D9" FontSize="16"/>
+                    <Label Text="{Binding Prompt}" TextColor="White" FontSize="34" FontAttributes="Bold"/>
+                </VerticalStackLayout>
+            </Border>
+            <!-- The ViewModel decides which action is possible at each stage. -->
+            <Entry Text="{Binding Answer, Mode=TwoWay}" IsVisible="{Binding CanAnswer}"
+                   Placeholder="Type the English word" MaxLength="50" ReturnType="Done"
+                   ReturnCommand="{Binding CheckCommand}"/>
+            <Label Text="{Binding Feedback}" FontSize="19"/>
+            <Button Text="Start quiz" Command="{Binding StartCommand}" IsVisible="{Binding CanStart}"/>
+            <Button Text="Check answer" Command="{Binding CheckCommand}" IsVisible="{Binding CanAnswer}"/>
+            <Button Text="{Binding NextLabel}" Command="{Binding NextCommand}" IsVisible="{Binding CanContinue}"/>
+            <Label Text="Each word has one expected answer. Capital letters and extra spaces at either end are fine."
+                   TextColor="#527069" FontSize="14"/>
+            <Label Text="{Binding Book.Warning}" TextColor="#AD341D"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

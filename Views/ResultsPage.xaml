@@ -1,0 +1,38 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:WordSteps.ViewModels"
+             xmlns:models="clr-namespace:WordSteps.Models"
+             x:Class="WordSteps.Views.ResultsPage"
+             x:DataType="vm:ResultsViewModel"
+             BackgroundColor="#F3F7F5">
+    <Grid Padding="32" RowDefinitions="Auto,Auto,Auto,*,Auto" RowSpacing="16">
+        <VerticalStackLayout Spacing="6">
+            <Label Text="WORDSTEPS    /    03" Style="{StaticResource SmallTitle}"/>
+            <Label Text="Your results" Style="{StaticResource Heading}"/>
+        </VerticalStackLayout>
+        <Border Grid.Row="1" BackgroundColor="#123F37">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                <Label Text="{Binding Summary}" FontSize="21" TextColor="White" VerticalOptions="Center"/>
+                <Button Grid.Column="1" Text="Copy latest result" BackgroundColor="#BAE9D9" TextColor="#123F37"
+                        Command="{Binding CopyCommand}"/>
+            </Grid>
+        </Border>
+        <Label Grid.Row="2" Text="{Binding Message}"/>
+        <!-- Insert(0, result) in QuizViewModel keeps the newest round at the top. -->
+        <CollectionView Grid.Row="3" ItemsSource="{Binding Book.Attempts}"
+                        EmptyView="Finish a quiz to see your score and missed words here.">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Attempt">
+                    <Border Margin="0,0,0,10">
+                        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="8">
+                            <Label Text="{Binding DateLabel}" VerticalOptions="Center"/>
+                            <Label Grid.Column="1" Text="{Binding Score}" FontSize="20" FontAttributes="Bold"/>
+                            <Label Grid.Row="1" Grid.ColumnSpan="2" Text="{Binding Review}" TextColor="#526C66"/>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <Label Grid.Row="4" Text="{Binding Book.Warning}" TextColor="#AD341D"/>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,50 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:WordSteps.ViewModels"
+             xmlns:models="clr-namespace:WordSteps.Models"
+             x:Class="WordSteps.Views.DeckPage"
+             x:DataType="vm:DeckViewModel"
+             BackgroundColor="#F3F7F5">
+    <!-- Fixed-width input panel on the left. The list takes the remaining space. -->
+    <Grid Padding="32" ColumnDefinitions="320,*" RowDefinitions="Auto,*,Auto" RowSpacing="20" ColumnSpacing="24">
+        <VerticalStackLayout Grid.ColumnSpan="2" Spacing="6">
+            <Label Text="WORDSTEPS    /    01" Style="{StaticResource SmallTitle}"/>
+            <Label Text="My words" Style="{StaticResource Heading}"/>
+            <Label Text="Build a Turkish-to-English word list, then open Quiz to practise."/>
+        </VerticalStackLayout>
+        <ScrollView Grid.Row="1">
+            <Border VerticalOptions="Start">
+                <VerticalStackLayout Spacing="14">
+                    <Label Text="Add a word" FontSize="22" FontAttributes="Bold"/>
+                    <Label Text="Turkish"/>
+                    <Entry Text="{Binding Turkish, Mode=TwoWay}" Placeholder="e.g. elma" MaxLength="50"/>
+                    <Label Text="English"/>
+                    <Entry Text="{Binding English, Mode=TwoWay}" Placeholder="e.g. apple" MaxLength="50"/>
+                    <Button Text="Add word" Command="{Binding AddWordCommand}"/>
+                    <Label Text="{Binding Message}" TextColor="#99431B"/>
+                </VerticalStackLayout>
+            </Border>
+        </ScrollView>
+        <Grid Grid.Row="1" Grid.Column="1" RowDefinitions="Auto,*" RowSpacing="10">
+            <Label Text="{Binding Book.Words.Count, StringFormat='Words in your list  ·  {0}'}" FontAttributes="Bold"/>
+            <CollectionView Grid.Row="1" ItemsSource="{Binding Book.Words}" EmptyView="Add your first word to begin.">
+                <CollectionView.ItemTemplate>
+                    <!-- Every row now represents ONE Word, rather than the whole page. -->
+                    <DataTemplate x:DataType="models:Word">
+                        <Border Margin="0,0,0,10" Padding="16,12">
+                            <Grid ColumnDefinitions="*,*,Auto" ColumnSpacing="12">
+                                <Label Text="{Binding Turkish}" FontAttributes="Bold" VerticalOptions="Center"/>
+                                <Label Grid.Column="1" Text="{Binding English}" VerticalOptions="Center"/>
+                                <!-- Get the command from the page's ViewModel. Pass this row as its argument. -->
+                                <Button Grid.Column="2" Text="Remove" BackgroundColor="#FCEEE6" TextColor="#8A3D1D"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:DeckViewModel}}, Path=RemoveWordCommand}"
+                                    CommandParameter="{Binding .}"/>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+        <Label Grid.Row="2" Grid.ColumnSpan="2" Text="{Binding Book.Warning}" TextColor="#AD341D"/>
+    </Grid>
+</ContentPage>
