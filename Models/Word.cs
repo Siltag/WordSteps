@@ -1,6 +1,5 @@
 namespace WordSteps.Models;
 
-// One object represents one vocabulary pair.
 public class Word
 {
     public string Turkish { get; set; } = "";

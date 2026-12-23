@@ -9,8 +9,6 @@ public partial class DeckViewModel : ObservableObject
 {
     public StudyBook Book { get; }
 
-    // Each field below gets a public property, e.g. _turkish becomes Turkish.
-    // The generated property tells the screen when its value changes.
     [ObservableProperty] private string _turkish = "";
     [ObservableProperty] private string _english = "";
     [ObservableProperty] private string _message = "";
